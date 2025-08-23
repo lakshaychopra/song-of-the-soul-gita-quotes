@@ -4,11 +4,12 @@ import Story from '@/models/Story';
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     await dbConnect();
-    const story = await Story.findById(params.id);
+    const story = await Story.findById(id);
     
     if (!story) {
       return NextResponse.json({ error: 'Story not found' }, { status: 404 });
@@ -23,14 +24,15 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const body = await request.json();
     await dbConnect();
     
     const story = await Story.findByIdAndUpdate(
-      params.id,
+      id,
       body,
       { new: true, runValidators: true }
     );
@@ -48,11 +50,12 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     await dbConnect();
-    const story = await Story.findByIdAndDelete(params.id);
+    const story = await Story.findByIdAndDelete(id);
     
     if (!story) {
       return NextResponse.json({ error: 'Story not found' }, { status: 404 });

@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import styles from '../page.module.scss';
 import '@uiw/react-md-editor/markdown-editor.css';
 import '@uiw/react-markdown-preview/markdown.css';
 
@@ -50,11 +49,7 @@ export default function AdminPanel() {
   const [isCreating, setIsCreating] = useState(false);
   const router = useRouter();
 
-  useEffect(() => {
-    fetchStories();
-  }, []);
-
-  const fetchStories = async () => {
+  const fetchStories = useCallback(async () => {
     try {
       const response = await fetch('/api/admin/stories', {
         credentials: 'include'
@@ -68,7 +63,11 @@ export default function AdminPanel() {
     } catch (error) {
       console.error('Error fetching stories:', error);
     }
-  };
+  }, [router]);
+
+  useEffect(() => {
+    fetchStories();
+  }, [fetchStories]);
 
   const handleLogout = async () => {
     await fetch('/api/admin/logout', { 
@@ -166,9 +165,11 @@ export default function AdminPanel() {
                 value={editingStory ? editingStory.type : newStory.type}
                 onChange={(e) => {
                   const type = e.target.value as 'general' | 'jyotirlinga';
-                  editingStory 
-                    ? setEditingStory({ ...editingStory, type })
-                    : setNewStory({ ...newStory, type });
+                  if (editingStory) {
+                    setEditingStory({ ...editingStory, type });
+                  } else {
+                    setNewStory({ ...newStory, type });
+                  }
                 }}
                 style={{ width: '100%', padding: '0.5rem', fontSize: '1rem', borderRadius: '4px', border: '1px solid #ccc' }}
               >

@@ -46,11 +46,9 @@ export async function POST(request: Request) {
     
     console.log('Login successful for:', username);
     return response;
-  } catch (error: any) {
-    console.error('Login error details:', {
-      message: error.message,
-      stack: error.stack
-    });
-    return NextResponse.json({ error: 'Login failed', details: error.message }, { status: 500 });
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Login error details:', errorMessage);
+    return NextResponse.json({ error: 'Login failed', details: errorMessage }, { status: 500 });
   }
 }

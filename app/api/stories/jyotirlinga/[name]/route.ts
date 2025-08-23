@@ -4,14 +4,15 @@ import Story from '@/models/Story';
 
 export async function GET(
   request: Request,
-  { params }: { params: { name: string } }
+  { params }: { params: Promise<{ name: string }> }
 ) {
   try {
+    const { name } = await params;
     await dbConnect();
     
     const story = await Story.findOne({ 
       type: 'jyotirlinga', 
-      jyotirlingaName: params.name 
+      jyotirlingaName: name 
     });
     
     if (!story) {

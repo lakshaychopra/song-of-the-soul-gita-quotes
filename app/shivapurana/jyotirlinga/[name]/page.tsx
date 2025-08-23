@@ -46,8 +46,9 @@ async function getJyotirlingaStory(name: string) {
   }
 }
 
-export default async function JyotirlingaPage({ params }: { params: { name: string } }) {
-  const story = await getJyotirlingaStory(params.name);
+export default async function JyotirlingaPage({ params }: { params: Promise<{ name: string }> }) {
+  const { name } = await params;
+  const story = await getJyotirlingaStory(name);
 
   if (!story) {
     return (

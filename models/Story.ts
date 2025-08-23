@@ -22,6 +22,5 @@ const StorySchema: Schema = new Schema({
 
 StorySchema.index({ type: 1 });
 StorySchema.index({ jyotirlingaName: 1 });
-StorySchema.index({ slug: 1 });
 
 export default mongoose.models.Story || mongoose.model<IStory>('Story', StorySchema);

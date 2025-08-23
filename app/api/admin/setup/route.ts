@@ -27,15 +27,12 @@ export async function POST(request: Request) {
     console.log('Admin saved successfully');
     
     return NextResponse.json({ success: true, message: 'Admin created successfully' });
-  } catch (error: any) {
-    console.error('Setup error details:', {
-      message: error.message,
-      stack: error.stack,
-      name: error.name
-    });
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Setup error details:', errorMessage);
     return NextResponse.json({ 
       error: 'Setup failed', 
-      details: error.message 
+      details: errorMessage 
     }, { status: 500 });
   }
 }
