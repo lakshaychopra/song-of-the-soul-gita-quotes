@@ -4,6 +4,8 @@ import styles from "../../../page.module.scss";
 import ArrowIcon from "../../../assets/images/arrowIcon";
 import Image from "next/image";
 import ReactMarkdown from 'react-markdown';
+import dbConnect from '@/utils/mongodb';
+import Story from '@/models/Story';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -31,17 +33,16 @@ export async function generateStaticParams() {
 
 async function getJyotirlingaStory(name: string) {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/stories/jyotirlinga/${name}`, {
-      cache: 'no-store'
-    });
+    await dbConnect();
     
-    if (!response.ok) {
-      throw new Error('Failed to fetch story');
-    }
+    const story = await Story.findOne({ 
+      type: 'jyotirlinga', 
+      jyotirlingaName: name 
+    }).lean();
     
-    return response.json();
+    return story ? JSON.parse(JSON.stringify(story)) : null;
   } catch (error) {
-    console.error('Error fetching story:', error);
+    console.error('Error fetching jyotirlinga story:', error);
     return null;
   }
 }

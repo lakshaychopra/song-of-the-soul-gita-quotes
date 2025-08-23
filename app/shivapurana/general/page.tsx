@@ -4,21 +4,27 @@ import styles from "../../page.module.scss";
 import ArrowIcon from "../../assets/images/arrowIcon";
 import Image from "next/image";
 import ReactMarkdown from 'react-markdown';
+import dbConnect from '@/utils/mongodb';
+import Story from '@/models/Story';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 async function getRandomStory() {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/stories/random`, {
-      cache: 'no-store'
-    });
+    await dbConnect();
     
-    if (!response.ok) {
-      throw new Error('Failed to fetch story');
+    const count = await Story.countDocuments({ type: 'general' });
+    
+    if (count === 0) {
+      return null;
     }
     
-    return response.json();
+    const random = Math.floor(Math.random() * count);
+    const story = await Story.findOne({ type: 'general' }).skip(random).lean();
+    
+    // Convert to plain object
+    return story ? JSON.parse(JSON.stringify(story)) : null;
   } catch (error) {
     console.error('Error fetching story:', error);
     return null;

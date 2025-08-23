@@ -2,6 +2,7 @@
 
 const readline = require('readline');
 const axios = require('axios');
+const https = require('https');
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -20,8 +21,18 @@ async function setupAdmin() {
   const password = await question('Enter admin password: ');
   const setupKey = await question('Enter setup key (from ADMIN_SETUP_KEY env var): ');
   
+  // Create axios instance with longer timeout for production servers
+  const axiosInstance = axios.create({
+    timeout: 30000,
+    httpsAgent: new https.Agent({
+      rejectUnauthorized: false // Allow self-signed certificates
+    })
+  });
+  
+  console.log('\nConnecting to:', `${baseUrl}/api/admin/setup`);
+  
   try {
-    const response = await axios.post(`${baseUrl}/api/admin/setup`, {
+    const response = await axiosInstance.post(`${baseUrl}/api/admin/setup`, {
       username, 
       password, 
       setupKey
@@ -39,8 +50,8 @@ async function setupAdmin() {
       console.error('Response data:', JSON.stringify(error.response.data, null, 2));
     } else if (error.request) {
       console.error('\n❌ Failed to connect to server');
-      console.log('Make sure your Next.js app is running (npm run dev)');
-      console.error('Request details:', error.request._header);
+      console.log('Make sure the URL is correct and the server is accessible');
+      console.error('Error:', error.message);
     } else {
       console.error('\n❌ Error:', error.message);
       console.error('Full error:', error);
