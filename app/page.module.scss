@@ -36,7 +36,7 @@
   justify-content: flex-start;
   flex: 1;
   position: relative;
-  padding-bottom: 6rem;
+  padding-bottom: 0.6rem;
 
   .content {
     display: flex;
@@ -58,7 +58,7 @@
     z-index: 1;
     border-radius: 0.8rem;
     min-height: fit-content;
-    max-height: calc(100vh - 16rem);
+    max-height: calc(100vh - 10.6rem);
     overflow-y: auto;
 
     .verseNumber {

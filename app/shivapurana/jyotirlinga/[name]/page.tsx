@@ -1,5 +1,4 @@
 import HorseChariot from "../../../assets/images/horseChariot";
-import Footer from "@/app/components/footer";
 import styles from "../../../page.module.scss";
 import ArrowIcon from "../../../assets/images/arrowIcon";
 import ReactMarkdown from 'react-markdown';
@@ -45,7 +44,6 @@ export default async function JyotirlingaPage({ params }: { params: Promise<{ na
               This Jyotirlinga story is not available yet. Please check back later.
             </div>
           </div>
-          <Footer closingLine="ॐ नमः शिवाय" />
         </div>
       </div>
     );
@@ -67,7 +65,6 @@ export default async function JyotirlingaPage({ params }: { params: Promise<{ na
             <ReactMarkdown>{story.content}</ReactMarkdown>
           </div>
         </div>
-        <Footer closingLine="ॐ नमः शिवाय" />
       </div>
     </div>
   );

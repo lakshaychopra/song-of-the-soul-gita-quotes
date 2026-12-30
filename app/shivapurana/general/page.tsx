@@ -1,5 +1,4 @@
 import HorseChariot from "../../assets/images/horseChariot";
-import Footer from "@/app/components/footer";
 import styles from "../../page.module.scss";
 import ArrowIcon from "../../assets/images/arrowIcon";
 import ReactMarkdown from 'react-markdown';
@@ -42,7 +41,6 @@ export default async function ShivaPuranaGeneral() {
               No stories available at the moment. Please check back later.
             </div>
           </div>
-          <Footer closingLine="ॐ नमः शिवाय" />
         </div>
       </div>
     );
@@ -64,7 +62,6 @@ export default async function ShivaPuranaGeneral() {
             <ReactMarkdown>{story.content}</ReactMarkdown>
           </div>
         </div>
-        <Footer closingLine="ॐ नमः शिवाय" />
       </div>
     </div>
   );

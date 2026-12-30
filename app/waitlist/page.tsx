@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Footer from "@/app/components/footer";
 import JournalMockup from "../assets/images/journal-mockup.png";
 import styles from "./waitlist.module.scss";
 import PhoneInput from "react-phone-input-2";
@@ -206,8 +205,6 @@ export default function Waitlist() {
             </div>
           )}
         </div>
-
-        <Footer closingLine="हरे कृष्ण" fixed={false} />
       </div>
     </div>
   );

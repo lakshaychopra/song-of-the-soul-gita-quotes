@@ -1,5 +1,4 @@
 import HorseChariot from "../assets/images/horseChariot";
-import Footer from "@/app/components/footer";
 import styles from "../page.module.scss";
 import ArrowIcon from "../assets/images/arrowIcon";
 import axios from "axios";
@@ -62,7 +61,6 @@ export default async function Home() {
             {prabhu.ec}
           </div>
         </div>
-        <Footer closingLine="हरे कृष्ण" />
       </div>
     </div>
   );
