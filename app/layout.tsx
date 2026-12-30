@@ -12,6 +12,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Loaded here because a CSS @import is ignored when another stylesheet is bundled before it.
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Outfit:wght@100..900&family=Sumana:wght@400;700&display=swap";
+
 export const metadata: Metadata = {
   title: "Song Of The Soul",
   description: "Discover timeless wisdom from the Bhagavad Gita",
@@ -28,6 +32,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="stylesheet" href={FONTS_URL} />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {children}
       </body>

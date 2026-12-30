@@ -1,29 +1,14 @@
 import HorseChariot from "../../../assets/images/horseChariot";
-import Logo from "../../../assets/images/logo";
+import Footer from "@/app/components/footer";
 import styles from "../../../page.module.scss";
 import ArrowIcon from "../../../assets/images/arrowIcon";
-import Image from "next/image";
 import ReactMarkdown from 'react-markdown';
 import dbConnect from '@/utils/mongodb';
 import Story from '@/models/Story';
+import { JYOTIRLINGAS } from '@/utils/jyotirlingas';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-
-const JYOTIRLINGAS = [
-  'somnath',
-  'mallikarjuna',
-  'mahakaleshwar',
-  'omkareshwar',
-  'kedarnath',
-  'bhimashankar',
-  'kashi-vishwanath',
-  'trimbakeshwar',
-  'vaidyanath',
-  'nageshwar',
-  'rameshwar',
-  'grishneshwar'
-];
 
 export async function generateStaticParams() {
   return JYOTIRLINGAS.map((name) => ({
@@ -60,6 +45,7 @@ export default async function JyotirlingaPage({ params }: { params: Promise<{ na
               This Jyotirlinga story is not available yet. Please check back later.
             </div>
           </div>
+          <Footer closingLine="ॐ नमः शिवाय" />
         </div>
       </div>
     );
@@ -81,26 +67,7 @@ export default async function JyotirlingaPage({ params }: { params: Promise<{ na
             <ReactMarkdown>{story.content}</ReactMarkdown>
           </div>
         </div>
-        <footer className={styles.footer}>
-          <div className={styles.logo}>
-            <Logo />
-          </div>
-          <div className={styles.contact}>
-            <div className={styles["contact-mail"]}>
-              hello.songofthesoul@gmail.com
-            </div>
-            <div className={styles.social}>
-              <a href="https://www.instagram.com/songofthe.soul/" aria-label="Instagram">
-                <Image
-                  src="/instagram.png"
-                  alt="Instagram"
-                  width={24}
-                  height={24}
-                />
-              </a>
-            </div>
-          </div>
-        </footer>
+        <Footer closingLine="ॐ नमः शिवाय" />
       </div>
     </div>
   );
